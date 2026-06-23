@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistem Pendataan Barang di Gudang</title>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:#e2e8f0;
+line-height:1.7;
+}
+
+header{
+padding:60px 20px;
+text-align:center;
+background:linear-gradient(135deg,#0f172a,#312e81,#4c1d95);
+box-shadow:0 0 30px rgba(99,102,241,.5);
+}
+
+header h1{
+font-size:3rem;
+color:#60a5fa;
+text-shadow:0 0 15px #3b82f6;
+}
+
+header p{
+margin-top:10px;
+font-size:1.1rem;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:30px 0;
+}
+
+.card{
+background:#1e293b;
+margin-bottom:25px;
+padding:25px;
+border-radius:15px;
+border:1px solid #334155;
+box-shadow:0 0 15px rgba(59,130,246,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 25px rgba(96,165,250,.3);
+}
+
+h2{
+margin-bottom:15px;
+color:#60a5fa;
+border-left:5px solid #60a5fa;
+padding-left:10px;
+}
+
+.identitas{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+.box{
+background:#0f172a;
+padding:15px;
+border-radius:10px;
+border:1px solid #334155;
+}
+
+pre{
+background:#020617;
+padding:20px;
+border-radius:10px;
+overflow:auto;
+color:#22c55e;
+}
+
+.mermaid{
+background:white;
+padding:20px;
+border-radius:10px;
+overflow:auto;
+}
+
+ul{
+padding-left:20px;
+}
+
+footer{
+margin-top:30px;
+padding:20px;
+text-align:center;
+background:#020617;
+color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Sistem Pendataan Barang di Gudang</h1>
+<p>Tugas Object Oriented Programming (OOP)</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Identitas Kelompok</h2>
+
+<div class="identitas">
+
+<div class="box">
+<h3>Anggota 1</h3>
+<p>Yoza Ulpia Rafila</p>
+<p>NIM : 251410004</p>
+</div>
+
+<div class="box">
+<h3>Anggota 2</h3>
+<p>Rifqi Prayoga</p>
+<p>NIM : 251410005</p>
+</div>
+
+<div class="box">
+<h3>Kelas</h3>
+<p>SI2A</p>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>Deskripsi Sistem</h2>
+
+<p>
+Sistem Pendataan Barang di Gudang merupakan aplikasi berbasis
+Object Oriented Programming (OOP) yang digunakan untuk
+mengelola data barang, data pelanggan, stok barang,
+barang masuk, barang keluar, dan laporan stok.
+Sistem ini membantu proses pengelolaan gudang menjadi
+lebih cepat, terstruktur, dan efisien.
+</p>
+</div>
+
+<div class="card">
+<h2>Flowchart Sistem</h2>
+
+<div class="mermaid">
+flowchart TD
+
+A([Mulai])
+--> B[Inisialisasi Data]
+
+B --> C[Tampilkan Menu]
+
+C --> D{Pilih Menu}
+
+D -->|1| E[Tampilkan Barang]
+D -->|2| F[Tampilkan Pelanggan]
+D -->|3| G[Tambah Stok]
+D -->|4| H[Kurangi Stok]
+D -->|5| I[Proses Pembelian]
+D -->|6| J[Laporan Stok]
+
+E --> C
+F --> C
+G --> C
+H --> C
+I --> C
+J --> C
+
+C -->|0| K([Selesai])
+</div>
+
+</div>
+
+<div class="card">
+<h2>Class Diagram</h2>
+
+<div class="mermaid">
+classDiagram
+
+class Entitas{
+<<abstract>>
++String kode
++String nama
++tampilkanInfo()
++cetakIdentitas()
+}
+
+class Barang{
++String kategori
++String merk
++int stok
++String satuan
++String kondisi
++double hargaBeli
++double hargaJual
++tambahStok()
++kurangiStok()
+}
+
+class Pelanggan{
++String alamat
++String telepon
++String email
++tampilkanInfo()
+}
+
+class Gudang{
++List barang
++List pelanggan
++tambahBarang()
++tambahPelanggan()
++masuk()
++keluar()
++beli()
++laporanStok()
+}
+
+Entitas <|-- Barang
+Entitas <|-- Pelanggan
+Gudang --> Barang
+Gudang --> Pelanggan
+</div>
+
+</div>
+
+<div class="card">
+<h2>Pseudocode</h2>
+
+<pre>
+MULAI
+
+Buat objek Gudang
+
+Inisialisasi data barang
+Inisialisasi data pelanggan
+
+ULANGI
+
+Tampilkan Menu
+
+Input Pilihan
+
+Jika pilihan = 1
+Tampilkan Barang
+
+Jika pilihan = 2
+Tampilkan Pelanggan
+
+Jika pilihan = 3
+Tambah Stok
+
+Jika pilihan = 4
+Kurangi Stok
+
+Jika pilihan = 5
+Proses Pembelian
+
+Jika pilihan = 6
+Laporan Stok
+
+SAMPAI pilihan = 0
+
+SELESAI
+</pre>
+
+</div>
+
+<div class="card">
+<h2>4 Pilar Object Oriented Programming</h2>
+
+<h3>1. Abstraction</h3>
+<p>
+Class Entitas digunakan sebagai abstract class yang menjadi
+dasar bagi class Barang dan Pelanggan.
+</p>
+
+<br>
+
+<h3>2. Encapsulation</h3>
+<p>
+Data stok barang dikelola melalui method tambahStok()
+dan kurangiStok().
+</p>
+
+<br>
+
+<h3>3. Inheritance</h3>
+<p>
+Class Barang dan Pelanggan mewarisi class Entitas.
+</p>
+
+<br>
+
+<h3>4. Polymorphism</h3>
+<p>
+Method tampilkanInfo() diimplementasikan ulang pada
+class Barang dan Pelanggan.
+</p>
+
+</div>
+
+<div class="card">
+<h2>Kesimpulan</h2>
+
+<p>
+Program Sistem Pendataan Barang di Gudang berhasil
+menerapkan konsep Object Oriented Programming (OOP)
+melalui Abstraction, Encapsulation, Inheritance,
+dan Polymorphism sehingga pengelolaan data barang
+menjadi lebih terstruktur, mudah dipelihara,
+dan mudah dikembangkan.
+</p>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Sistem Pendataan Barang di Gudang | SI2A
+</footer>
+
+<script>
+mermaid.initialize({
+startOnLoad:true,
+theme:'default'
+});
+</script>
+
+</body>
+</html>
